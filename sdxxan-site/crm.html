@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildVision360: CRM System — Амина С.</title>
+  <meta name="description" content="Как я проектировала CRM для строительных команд BuildVision360. Исследование, гипотезы, интерфейсы, дизайн-система и метрики.">
+  <link rel="canonical" href="https://sdxxan-site.ru/crm.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:title" content="BuildVision360: CRM System — Амина С.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:description" content="Как я проектировала CRM для строительных команд BuildVision360. Исследование, гипотезы, интерфейсы, дизайн-система и метрики.">
+  <meta property="og:url" content="https://sdxxan-site.ru/crm.html">
+  <meta property="og:image" content="https://sdxxan-site.ru/assets/amina.png">
+  <meta property="og:site_name" content="Амина С. · UI/UX-дизайн">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sdxxan-site.ru/crm.html", "name": "BuildVision360: CRM System — Амина С.", "description": "Как я проектировала CRM для строительных команд BuildVision360. Исследование, гипотезы, интерфейсы, дизайн-система и метрики.", "inLanguage": "ru", "author": {"@type": "Person", "name": "Амина С.", "jobTitle": "UI/UX-дизайнер", "url": "https://sdxxan-site.ru/", "sameAs": ["https://www.behance.net/sdxxan", "https://t.me/sdxxan"]}}</script>
+  <link rel="icon" type="image/png" href="assets/amina.png">
+  <link rel="preload" href="fonts/IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/IBMPlexSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script defer src="portfolio.js?v=7"></script>
+  <link rel="stylesheet" href="case.css?v=4">
+  <script defer src="case.js?v=6"></script>
+</head>
+<body class="case-page">
+  <header class="topbar" inert>
+    <div class="topbar-inner">
+      <a class="brand" href="index.html#hero" aria-label="Амина С. — к началу страницы">
+        <img src="assets/amina.png" width="42" height="43" alt="">
+        <span>Амина С.</span>
+      </a>
+      <nav class="contacts" aria-label="Контакты и резюме">
+        <button type="button" class="contact" data-link="telegram">Telegram</button>
+        <button type="button" class="contact" data-link="email">E-mail</button>
+        <button type="button" class="contact" data-link="behance">Behance</button>
+        <button type="button" class="contact cv" data-link="cv" aria-label="CV — резюме">CV<span aria-hidden="true" class="external-icon"></span></button>
+      </nav>
+      <span class="sr-only" role="status" id="status"></span>
+    </div>
+  </header>
+  <main class="study">
+    <nav class="contents" aria-label="Навигация по кейсу">
+      <a class="back" href="index.html#crm">Назад</a>
+      <div id="sections">
+        <a href="#context" aria-current="location">Контекст</a>
+        <a href="#problem">Проблема</a>
+        <a href="#constraints">Ограничения</a>
+        <a href="#role">Моя роль</a>
+        <a href="#hypotheses">Гипотезы</a>
+        <a href="#process">Процесс</a>
+        <a href="#solution">Решение</a>
+        <a href="#metrics">Метрики</a>
+        <a href="#result">Результат</a>
+      </div>
+    </nav>
+    <article aria-labelledby="title">
+      <header class="copy narrow">
+        <h1 id="title" lang="en">BuildVision360: CRM System</h1>
+        <p>Спроектировала CRM с нуля: CJM, Navigation Map, Dashboard, 26 пользовательских сценариев и 12 ключевых экранов.<br class="mobile-break"> Расширила дизайн-систему 8 новыми компонентами.</p>
+      </header>
+      <section class="section narrow" id="context">
+        <div class="copy">
+          <h2>Контекст</h2>
+          <p>BuildVision360 — сервис 360°-документирования строительства, позволяющий фиксировать состояние объекта.<br class="mobile-break"> Управление командой, распределение задач, сроки, исполнители и согласования оставались за пределами сервиса. Чтобы объединить контроль над объектом и управление командой в единой экосистеме, возникла задача спроектировать CRM.</p>
+        </div>
+        <figure class="frame panel panel-942">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-overview.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/overview.png?v=2" width="2826" height="1866" fetchpriority="high" alt="Диаграмма Ганта с задачами и прогрессом строительного проекта">
+          </picture>
+        </figure>
+      </section>
+      <section class="section narrow" id="problem">
+        <div class="copy">
+          <h2>Проблема</h2>
+          <ul>
+            <li>Нет единого источника данных по проекту: статус объекта приходится собирать вручную.</li>
+            <li>Задачи, сроки и ответственные распределены по разным каналам, поэтому у каждого участника своя версия актуального состояния.</li>
+            <li>Решения и согласования не привязаны к работам, по которым они принимались: они теряются в общих чатах и не работают как доказательная база.</li>
+            <li>Отклонения от графика выявляются постфактум: о риске узнают, когда срок уже сорван.</li>
+            <li>Высокий порог входа: пользователи с низкой цифровой грамотностью отказываются от новых систем и возвращаются к привычным мессенджерам.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section narrow" id="constraints">
+        <div class="copy">
+          <h2>Ограничения</h2>
+          <ul>
+            <li>CRM разрабатывалась с нуля, поэтому отсутствует базовая линия для сравнения «до/после».</li>
+            <li>CRM дополняет BuildVision360 и не дублирует функции.</li>
+            <li>Работа в рамках готовой дизайн-системы.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section narrow" id="role">
+        <div class="copy">
+          <h2>Моя роль</h2>
+          <p>Я отвечала за полный цикл проектирования CRM: интервью и опрос, CJM, User Flow, прототипы, UI всех экранов и расширение готовой дизайн-системы новыми компонентами.<br class="mobile-break"> Постановку задач и приоритеты согласовывала напрямую с CEO.</p>
+        </div>
+        <figure class="frame panel panel-942">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-board.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/board.png?v=2" width="2826" height="1866" loading="lazy" decoding="async" alt="Доска с задачами по статусам и меню выбора периода">
+          </picture>
+        </figure>
+      </section>
+      <section class="section narrow desktop-only" id="hypotheses">
+        <div class="copy">
+          <h2>Гипотезы</h2>
+          <ol>
+            <li>Если дать пользователям список, Kanban и диаграмму проекта, — они смогут выбирать наиболее подходящий формат в зависимости от рабочих задач.</li>
+            <li>Если перенести рабочие обсуждения в CRM, участники смогут быстрее находить нужную информацию и сохранять историю договорённостей.</li>
+            <li>Если показывать фактическое и плановое время выполнения работ, руководители смогут выявлять отклонения и оценивать эффективность использования ресурсов.</li>
+            <li>Если вынести ключевые показатели (прогресс, задачи под риском, дни до срока) в шапку проекта и выделить проблемные задачи на диаграмме, руководитель сможет находить их за секунды без обзвона.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="section narrow" id="process">
+        <div class="copy">
+          <h2>Процесс</h2>
+          <div class="copy">
+            <h3>Исследование</h3>
+            <p>Провела опрос среди 13 представителей строительной отрасли и интервью с 3 внутренними стейкхолдерами.<br class="mobile-break"> Главный инсайт: основная работа людей на стройке — не «вести проект в системе», а понимать, что происходит сегодня, и договариваться.</p>
+          </div>
+        </div>
+        <figure class="frame panel panel-942">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-interviews.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/interviews.png?v=2" width="2826" height="1866" loading="lazy" decoding="async" alt="Вопросы интервью, ответы и выводы для проектирования">
+          </picture>
+        </figure>
+        <div class="sr-only">
+          <table>
+            <caption>Вопросы интервью, ответы и выводы для проектирования</caption>
+            <tr><th>Вопрос</th><th>Ответ</th><th>Дизайн-вывод</th></tr>
+            <tr><td>Что планировали на объекте вчера и что удалось выполнить?</td><td>План в голове, в Excel. К обеду он уже меняется, часть работ переносится по звонку.</td><td>Срок и исполнителя нужно менять быстро, в 1–2 действия.</td></tr>
+            <tr><td>Где сейчас лежат задачи и сроки?</td><td>В таблицах, на бумаге и в чатах, у каждого своя версия.</td><td>Один источник правды, 3 представления одних данных.</td></tr>
+            <tr><td>Как узнаёте, что работа идёт не по плану?</td><td>От бригадира по телефону, часто постфактум; на обзвон уходит 30–40 минут.</td><td>Сводка проекта вверху экрана: прогресс, «под риском», сколько осталось.</td></tr>
+            <tr><td>Где обсуждаете рабочие вопросы и что в этом неудобно?</td><td>Мессенджеры и звонки; в общем чате решение тонет среди 50 сообщений.</td><td>Обсуждение привязано к задаче, история сохраняется.</td></tr>
+            <tr><td>Что вам нужно увидеть первым, когда вы открываете систему?</td><td>Что на сегодня, что проверить, % готовности и риски.</td><td>Разные срезы: диаграмма, канбан, список.</td></tr>
+            <tr><td>Какими приложениями пользуетесь каждый день?</td><td>Мессенджеры, банк.</td><td>Опора на знакомые паттерны (чат как в мессенджере), минимум терминов.</td></tr>
+            <tr><td>Что останавливает в новых системах?</td><td>Страх что-то удалить, непонятные слова, нет времени учиться.</td><td>Подтверждение опасных действий, понятные подписи, статус цветом, иконкой и текстом.</td></tr>
+            <tr><td>Что для вас будет успехом CRM через полгода?</td><td>Клиенты работают в системе каждый день, меньше споров.</td><td>North Star и метрики вовлечённости.</td></tr>
+            <tr><td>Что в архитектуре основного приложения нужно учесть при добавлении CRM?</td><td>CRM не дублирует его.</td><td>CRM встроена в экосистему и не повторяет документирование.</td></tr>
+          </table>
+        </div>
+        <div class="copy">
+          <h3>Jobs to be done</h3>
+          <h4>Руководитель</h4>
+          <p>Когда я утром приезжаю на объект и не знаю, что изменилось со вчера, я хочу за пару минут увидеть, какие работы отстают, чтобы вмешаться до срыва срока, а не обзванивать бригады 30–40 минут.</p>
+          <h4>Исполнитель</h4>
+          <p>Когда я начинаю смену, я хочу сразу видеть свои задачи на сегодня и в пару нажатий отметить, что сделано, чтобы не звонить руководителю и не объяснять всё устно.</p>
+        </div>
+        <div class="block">
+          <div class="copy">
+            <h3>CJM</h3>
+            <p>CJM руководителя участка. Самый низкий уровень эмоций приходится на этап контроля.</p>
+          </div>
+          <figure class="frame panel panel-942">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/mobile/crm-cjm.png" width="1224" height="1032">
+              <img class="illustration" src="assets/crm/cjm.png?v=2" width="2826" height="1866" loading="lazy" decoding="async" alt="Карта пути руководителя от планирования до сдачи этапа. На этапе контроля получение статуса по телефону занимает 30–40 минут">
+            </picture>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="solution">
+        <div class="copy">
+          <h2>Решение</h2>
+          <div class="copy">
+            <h3>Диаграмма</h3>
+            <p>Я разделила экран на 3 уровня глубины: ключевые метрики для быстрой оценки состояния проекта, подсвеченные проблемные задачи и диаграмму с зависимостями для детального анализа причин отклонений. Пользователь сам выбирает нужный уровень детализации.</p>
+          </div>
+        </div>
+        <figure class="frame panel panel-974">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-chart.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/chart.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Диаграмма проекта и схема навигации по уровням детализации">
+          </picture>
+        </figure>
+        <div class="block">
+          <div class="copy">
+            <h3>Kanban-доска</h3>
+            <p>Вместо дат на первый план вышли статусы. Колонки — это ответы на вопрос «в каком состоянии работа».</p>
+          </div>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/mobile/crm-kanban.png" width="1224" height="1032">
+              <img class="illustration" src="assets/crm/kanban.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Канбан-доска проекта с исполнителями и прогрессом задач">
+            </picture>
+          </figure>
+        </div>
+        <div class="block">
+          <div class="copy">
+            <h3>Список</h3>
+            <p>Табы по статусам, сортировка по срокам, исполнителям, статусам и затраченному времени, подписи «из N ч» и «+N ч сверх плана», чекбоксы и пагинация.</p>
+          </div>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/mobile/crm-list.png" width="1224" height="1032">
+              <img class="illustration" src="assets/crm/list.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Список работ с исполнителями, прогрессом и сроками">
+            </picture>
+          </figure>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/mobile/crm-list-detail.png" width="1224" height="1032">
+              <img class="illustration" src="assets/crm/list-detail.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Выбор задач в списке и меню действий">
+            </picture>
+          </figure>
+        </div>
+        <div class="block">
+          <div class="copy">
+            <h3>Комментарии</h3>
+            <p>Скопировала не функции мессенджера, а привычку: список бесед, счётчик непрочитанного, ответ на конкретное сообщение. Новое свойство только одно: беседа привязана к задаче.</p>
+          </div>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/mobile/crm-comments.png" width="1224" height="1032">
+              <img class="illustration" src="assets/crm/comments.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Комментарии к задаче и история переписки">
+            </picture>
+          </figure>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="assets/mobile/crm-comments-detail.png" width="1224" height="1032">
+              <img class="illustration" src="assets/crm/comments-detail.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Панель чата с участниками и вложенными файлами">
+            </picture>
+          </figure>
+        </div>
+        <div class="block desktop-only">
+          <div class="copy">
+            <h3>Развитие существующей дизайн-системы</h3>
+            <p>Сохранила основу существующей дизайн-системы и дополнила её 8 компонентами для управления данными.</p>
+          </div>
+          <figure class="frame panel panel-974">
+            <picture>
+              <img class="illustration" src="assets/crm/components.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Восемь компонентов дизайн-системы для фильтрации, сортировки и управления задачами">
+            </picture>
+          </figure>
+        </div>
+      </section>
+      <section class="section" id="metrics">
+        <div class="copy">
+          <h2>Метрики</h2>
+          <p>CRM — новый продукт, поэтому сравнения «было → стало» нет. Точку отсчёта собрала из трёх источников: самооценка респондентов, замеры на прототипе и отраслевые пороги. Метрики собраны в три группы: скорость работы с проектом, понятность интерфейса и внедрение CRM в работу команды.</p>
+        </div>
+        <figure class="frame panel panel-974">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-time.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/time.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Task Completion Time — скорость выполнения задач">
+          </picture>
+        </figure>
+        <div class="sr-only">
+          <table>
+            <caption>Task Completion Time — скорость выполнения задач</caption>
+            <tr><th>Метрика</th><th>Что показывает</th><th>Критерий успеха</th></tr>
+            <tr><td>Скорость получения статуса, TTS</td><td>Время от открытия проекта до обнаружения задачи под риском</td><td>TTS сокращается с 30–40 минут обзвона до секунд, цель — не более 2 минут</td></tr>
+            <tr><td>Скорость создания задачи, TTCr</td><td>Время от нажатия «Добавить задачу» до сохранённой задачи</td><td>TTCr не превышает 60 секунд, а число шагов остаётся минимальным</td></tr>
+            <tr><td>Скорость правки задачи, TTU</td><td>Время, за которое меняют срок, исполнителя, статус или прогресс задачи</td><td>TTU укладывается в 1–2 действия, без звонка и сообщения в мессенджер</td></tr>
+            <tr><td>Скорость поиска задачи, TTF</td><td>Время от открытия вида проекта до нахождения нужной задачи через фильтры и сортировку</td><td>TTF снижается, а выбранные фильтры сохраняются при смене диаграммы на Kanban и список</td></tr>
+          </table>
+        </div>
+        <figure class="frame panel panel-974">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-usability.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/usability.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Usability — удобство интерфейса">
+          </picture>
+        </figure>
+        <div class="sr-only">
+          <table>
+            <caption>Usability — удобство интерфейса</caption>
+            <tr><th>Метрика</th><th>Что показывает</th><th>Критерий успеха</th></tr>
+            <tr><td>Успех сценариев, TSR</td><td>Доля респондентов, выполнивших задачу без подсказок: найти риск, создать задачу, сменить статус, написать в чат</td><td>TSR ≥ 90%, в том числе у бригадиров и людей с низкой цифровой грамотностью</td></tr>
+            <tr><td>Ошибки и сомнения, ER</td><td>Число ошибочных кликов, возвратов назад и вопросов к интерфейсу на один сценарий</td><td>ER снижается после правок, а в опасных действиях пользователь не ошибается</td></tr>
+            <tr><td>Понятнось обозначений и статусов, LC</td><td>Доля респондентов, верно объяснивших «Под риском», «Завершено», «+N ч сверх плана» и действия рядом с фильтрами</td><td>LC ≥ 90% без пояснений</td></tr>
+            <tr><td>Удовлетвореённость интерфейсов, SUS</td><td>Оценка удобства по стандартной анкете после работы с системой</td><td>SUS ≥ 75 при отраслевом ориентире около 68</td></tr>
+          </table>
+        </div>
+        <figure class="frame panel panel-974">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="assets/mobile/crm-adoption.png" width="1224" height="1032">
+            <img class="illustration" src="assets/crm/adoption.png?v=2" width="2922" height="1866" loading="lazy" decoding="async" alt="Team Adoption — внедрение CRM в работу команды">
+          </picture>
+        </figure>
+        <div class="sr-only">
+          <table>
+            <caption>Team Adoption — внедрение CRM в работу команды</caption>
+            <tr><th>Метрика</th><th>Что показывает</th><th>Критерий успеха</th></tr>
+            <tr><td>Освоение CRM, TFT</td><td>Время от регистрации до первой созданной задачи</td><td>FT ≤ 15 минут, без обучения и помощи коллег</td></tr>
+            <tr><td>Активность участников, WAM</td><td>Доля участников проекта, совершивших хотя бы одно действие за неделю</td><td>WAM ≥ 70%: команда работает в системе, а не в таблицах и мессенджерах</td></tr>
+            <tr><td>Обсуждения в задачах, DTR</td><td>Доля рабочих обсуждений, которые идут в чатах задач, а не в мессенджерах</td><td>DTR ≥ 50%, решения не теряются в общих чатах</td></tr>
+          </table>
+        </div>
+        <p>Продукт находится на этапе разработки, оценить его фактические показатели пока нельзя. После запуска планирую отслеживать следующие продуктовые и UX-метрики.</p>
+      </section>
+      <section class="section" id="result">
+        <div class="copy">
+          <h2>Результат</h2>
+          <ul>
+            <li>CRM System (0 → 1);</li>
+            <li>12 основных экранов, 26 пользовательских сценариев, CJM, Navigation Map, Dashboard;</li>
+            <li>8 новых компонентов в готовой дизайн-системе.</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+  <dialog class="lightbox" aria-label="Просмотр изображения">
+    <div class="image-space"></div>
+    <button class="dismiss" type="button" aria-label="Закрыть изображение" autofocus></button>
+  </dialog>
+</body>
+</html>

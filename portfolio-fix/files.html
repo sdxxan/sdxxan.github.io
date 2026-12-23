@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BuildVision360: File Management Interface — Амина С.</title>
+  <meta name="description" content="Как я переработала интерфейс управления файлами BuildVision360 и сократила время поиска перегруженной папки с 28 до 14 секунд.">
+  <link rel="canonical" href="https://sdxxan-site.ru/files.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:title" content="BuildVision360: File Management Interface — Амина С.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:description" content="Как я переработала интерфейс управления файлами BuildVision360 и сократила время поиска перегруженной папки с 28 до 14 секунд.">
+  <meta property="og:url" content="https://sdxxan-site.ru/files.html">
+  <meta property="og:image" content="https://sdxxan-site.ru/amina.png">
+  <meta property="og:site_name" content="Амина С. · UI/UX-дизайн">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://sdxxan-site.ru/files.html", "name": "BuildVision360: File Management Interface — Амина С.", "description": "Как я переработала интерфейс управления файлами BuildVision360 и сократила время поиска перегруженной папки с 28 до 14 секунд.", "inLanguage": "ru", "author": {"@type": "Person", "name": "Амина С.", "jobTitle": "UI/UX-дизайнер", "url": "https://sdxxan-site.ru/", "sameAs": ["https://www.behance.net/sdxxan", "https://t.me/sdxxan"]}}</script>
+  <link rel="icon" type="image/png" href="amina.png">
+  <link rel="preload" href="IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="IBMPlexSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script defer src="portfolio.js?v=7"></script>
+  <link rel="stylesheet" href="case.css?v=5">
+  <script defer src="case.js?v=6"></script>
+</head>
+<body class="case-page files-page">
+  <header class="topbar" inert>
+    <div class="topbar-inner">
+      <a class="brand" href="index.html#hero" aria-label="Амина С. — к началу страницы">
+        <img src="amina.png" width="42" height="43" alt="">
+        <span>Амина С.</span>
+      </a>
+      <nav class="contacts" aria-label="Контакты и резюме">
+        <button type="button" class="contact" data-link="telegram">Telegram</button>
+        <button type="button" class="contact" data-link="email">E-mail</button>
+        <button type="button" class="contact" data-link="behance">Behance</button>
+        <button type="button" class="contact cv" data-link="cv" aria-label="CV — резюме">CV<span aria-hidden="true" class="external-icon"></span></button>
+      </nav>
+      <span class="sr-only" role="status" id="status"></span>
+    </div>
+  </header>
+  <main class="study">
+    <nav class="contents" aria-label="Навигация по кейсу">
+      <a class="back" href="index.html#files">Назад</a>
+      <div id="sections">
+        <a href="#context" aria-current="location">Контекст</a>
+        <a href="#problem">Проблема</a>
+        <a href="#constraints">Ограничения</a>
+        <a href="#goals">Цели</a>
+        <a href="#role">Моя роль</a>
+        <a href="#hypotheses">Гипотезы</a>
+        <a href="#solution">Решение</a>
+        <a href="#metrics">Метрики</a>
+        <a href="#result">Результат</a>
+      </div>
+    </nav>
+    <article aria-labelledby="title">
+      <header class="copy narrow">
+        <h1 id="title" lang="en">BuildVision360: File Management Interface</h1>
+        <p>Переработала экран папок (сократила время поиска перегруженной папки: 28 → 14 с.).<br class="mobile-break"> Повысила долю пользователей, уверенных в успешной загрузке файла (50% → 90%).</p>
+      </header>
+      <section class="section narrow" id="context">
+        <div class="copy">
+          <h2>Контекст</h2>
+          <p>Файловое хранилище — часть экосистемы BuildVision360, где пользователи работают с документами. По мере накопления файлов структура хранилища усложнялась.<br class="mobile-break"> Пользователям становилось сложнее отслеживать загруженность папок.</p>
+        </div>
+        <figure class="frame panel panel-942">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="files-cover.png" width="1224" height="1032">
+            <img class="illustration" src="cover.png" width="2826" height="1866" fetchpriority="high" alt="Загрузка файлов в BuildVision360. Сравнение прежнего и нового интерфейсов">
+          </picture>
+        </figure>
+      </section>
+      <section class="section narrow" id="problem">
+        <div class="copy">
+          <h2>Проблема</h2>
+          <ul>
+            <li>Непонятно, что занимает место.<br class="mobile-break"> Система предупреждала о нехватке свободного места, но не показывала, какая папка перегружена.<br class="mobile-break"> Чтобы найти причину, приходилось открывать каждую папку по очереди.</li>
+            <li>Папка не показывала своё содержимое.<br class="mobile-break"> По карточке нельзя было определить количество хранящихся в ней документов.</li>
+            <li>Нет ОС о загрузке. Если файл добавляли с рабочего стола в папку, пользователь не понимал, завершилась ли операция успешно.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section narrow" id="constraints">
+        <div class="copy">
+          <h2>Ограничения</h2>
+          <ul>
+            <li>Дизайн нужно было уместить в ограниченную область экрана. Вокруг неё остаются зоны под другой контент приложения.</li>
+            <li>Не было доступа к приложению, работала только со статичными скриншотами. Точные границы этой области были неизвестны.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="section narrow" id="goals">
+        <div class="copy">
+          <h2>Цели</h2>
+          <ol>
+            <li>Сократить путь до нужного файла.</li>
+            <li>Дать пользователю уверенность, что загрузка прошла успешно.</li>
+            <li>Упростить действия с папками: доступ, перемещение, копирование.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="section narrow" id="role">
+        <div class="copy">
+          <h2>Моя роль</h2>
+          <p>Моей зоной ответственности были разбор проблемы, формирование гипотез, метрик, проектирование экрана «Папки» и «Загрузки», модальных окон, проработка сценариев работы с файлами и папками.</p>
+        </div>
+      </section>
+      <section class="section narrow" id="hypotheses">
+        <div class="copy">
+          <h2>Гипотезы</h2>
+          <ol>
+            <li>Если показать в карточке папки количество документов и фото, пользователю будет проще оценить их содержимое, быстрее определить перегруженную папку.</li>
+            <li>Если дать пользователю переключение между списочным и плиточным представлениями, он сможет выбирать наиболее подходящий для себя формат работы.</li>
+            <li>Если добавить возможность перетаскивать файлы в область загрузки наряду с загрузкой через проводник и показывать прогресс, пользователь сможет выбрать удобный способ и видеть результат загрузки.</li>
+            <li>Если сделать pop-up окна для важных действий с папкой, пользователь будет реже ошибаться и увереннее понимать, что произошло.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="section" id="solution">
+        <div class="copy">
+          <h2>Решение</h2>
+          <h3>Экран «Папки»</h3>
+        </div>
+        <figure class="frame panel panel-974">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="files-folders.png" width="1224" height="1032">
+            <img class="illustration" src="folders.png" width="2922" height="1866" loading="lazy" decoding="async" alt="Экран «Папки» до и после изменений. Карточки с количеством файлов и фотографий">
+          </picture>
+        </figure>
+        <div class="copy">
+          <ul>
+            <li>Заменила дату создания папки на количественные показатели;</li>
+            <li>Добавила сортировку по количеству файлов, названию и дате;</li>
+            <li>Убрала поле, напоминавшее поисковую строку, и добавила отдельную кнопку «Создать папку».</li>
+          </ul>
+        </div>
+        <div class="block">
+          <div class="copy">
+            <h3>Экран «Загрузки»</h3>
+          </div>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="files-upload.png" width="1224" height="1032">
+              <img class="illustration" src="upload.png" width="2922" height="1866" loading="lazy" decoding="async" alt="Экран загрузки до и после изменений. Область для перетаскивания документов и новый список файлов">
+            </picture>
+          </figure>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="files-progress.png" width="1224" height="1032">
+              <img class="illustration" src="progress.png" width="2922" height="1866" loading="lazy" decoding="async" alt="Плитки документов, индикатор загрузки, успешная загрузка и сообщение об ошибке">
+            </picture>
+          </figure>
+          <div class="copy">
+            <ul>
+              <li>Вывела в шапку папки общий вес и количество документов и фотографий;</li>
+              <li>Добавила альтернативный вариант просмотра в виде плитки;</li>
+              <li>Заменила кнопку «Выбрать файлы» на область загрузки. Рядом подсказка с поддерживаемыми форматами и лимитом;</li>
+              <li>Предусмотрела отображение прогресса загрузки;</li>
+              <li>Добавила сортировку по размеру, названию и дате.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="block">
+          <div class="copy">
+            <h3>Pop-up окна</h3>
+          </div>
+          <figure class="frame panel panel-974">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="files-sharing.png" width="1224" height="1032">
+              <img class="illustration" src="sharing.png" width="2922" height="1866" loading="lazy" decoding="async" alt="Перемещение папки, управление доступом и копирование ссылки на папку">
+            </picture>
+          </figure>
+          <div class="copy">
+            <ul>
+              <li>В окне один главный акцент, а необратимое действие выделено отдельно;</li>
+              <li>После действия пользователь видит результат и понимает, что произошло.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="metrics">
+        <div class="copy">
+          <h2>Метрики</h2>
+          <h3>Как проверяла</h3>
+          <p>Модерируемые сессии по 15 минут с 10 действующими пользователями. Каждый выполнял одинаковые задачи на старом и новом экранах. Порядок показа чередовали, чтобы избежать эффекта привыкания. Время замеряли по записи экрана, успех фиксировали по факту выполнения задачи без подсказок.</p>
+        </div>
+        <figure class="frame panel panel-974">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="files-metrics.png" width="1224" height="1032">
+            <img class="illustration" src="metrics.png" width="2922" height="1866" loading="lazy" decoding="async" alt="Сравнение времени поиска папки, уверенности в загрузке и предпочтений пользователей">
+          </picture>
+        </figure>
+        <div class="sr-only">
+          <table>
+            <caption>Проверка гипотез на старом и новом экранах</caption>
+            <tr><th>Метрика</th><th>Что показывает</th><th>Критерий успеха</th><th>Как проверили</th><th>Результат</th><th>Вывод по гипотезе</th></tr>
+            <tr><td>Time to Find Overloaded Folder (TFO): время поиска перегруженной папки</td><td>Сколько времени уходит на поиск папки, которая занимает больше всего места</td><td>Не дольше 5 с.</td><td>Задача: «Хранилище почти заполнено, найдите папку, которая занимает больше всего места». Медиана времени по записи экрана</td><td>Старый экран: 28 с., участники открывали 4–5 папок. Новый экран: 14 с., участники сужали поиск по счётчикам и открывали 2–3 папки, чтобы проверить вес</td><td>Н1 подтверждена частично: время поиска сократилось в 2 раза, но количество файлов не позволяет объективно оценить вес папки. Общий вес по-прежнему виден только внутри папки. Критерий не выполнен.</td></tr>
+            <tr><td>Upload Confidence Rate (UCR): доля уверенных</td><td>Понимает ли пользователь, что файл добавлен, и каким способом он загружает файлы</td><td>Не менее 90% уверенно отвечают, что файл добавился. Используются оба способа загрузки</td><td>Задача: «Загрузите файл в папку», способ загрузки не называем. Фиксируем, каким способом воспользовался участник. Сразу после вопрос: «Файл добавился?» (да/нет/не уверен)</td><td>9 из 10 (90%) уверенно ответили, что файл добавился. 6 участников загружали файлы, перенося их в область загрузки, 4 — через кнопку.</td><td>Н3 подтверждена: пользователи выбирают удобный для себя способ, а прогресс и счётчик файлов помогают отслеживать результат. Оба способа востребованы, поэтому возможность переносить файлы в область загрузки оказалась полезной. Критерий выполнен.</td></tr>
+            <tr><td>Предпочитаемый режим отображения файлов</td><td>Какой вид пользователи выбирают и почему</td><td>Выбирают оба вида, и могут объяснить, чем каждый удобен</td><td>Вопрос после задач: «Какой вид был удобнее и почему?»</td><td>Список и плитку выбрали поровну. Плитку предпочитали за возможность быстро оценить содержимое файла по превью, а список — за удобство при работе с названием, типом, размером и датой</td><td>H2 подтверждена. Мнения разделились поровну, поэтому оставили оба варианта, чтобы каждый мог выбрать удобный для себя.</td></tr>
+          </table>
+        </div>
+      </section>
+      <section class="section" id="result">
+        <div class="copy">
+          <h2>Результат</h2>
+          <ul>
+            <li>+3 pop-up окон;</li>
+            <li>Время поиска перегруженной папки: 28 с. → 14 с.;</li>
+            <li>Доля уверенных в успешной загрузке файла: 50% → 90% (5 из 10 → 9 из 10);</li>
+            <li>Способ загрузки на новом экране: 6 из 10 переносили файлы в область загрузки, 4 из 10 через кнопку.</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+  <dialog class="lightbox" aria-label="Просмотр изображения">
+    <div class="image-space"></div>
+    <button class="dismiss" type="button" aria-label="Закрыть изображение" autofocus></button>
+  </dialog>
+</body>
+</html>

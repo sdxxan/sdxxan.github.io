@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Амина С. — Портфолио UI/UX-дизайнера · sdxxan</title>
+  <meta name="description" content="Портфолио Амины С., UI/UX-дизайнера. Проекты BuildVision360 — CRM для строительных команд и интерфейс управления файлами.">
+  <link rel="canonical" href="https://sdxxan-site.ru/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:title" content="Амина С. — Портфолио UI/UX-дизайнера · sdxxan">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:description" content="Портфолио Амины С., UI/UX-дизайнера. Проекты BuildVision360 — CRM для строительных команд и интерфейс управления файлами.">
+  <meta property="og:url" content="https://sdxxan-site.ru/">
+  <meta property="og:image" content="https://sdxxan-site.ru/amina.png">
+  <meta property="og:site_name" content="Амина С. · UI/UX-дизайн">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://sdxxan-site.ru/", "name": "Амина С. — Портфолио UI/UX-дизайнера · sdxxan", "description": "Портфолио Амины С., UI/UX-дизайнера. Проекты BuildVision360 — CRM для строительных команд и интерфейс управления файлами.", "inLanguage": "ru", "mainEntity": {"@type": "Person", "name": "Амина С.", "jobTitle": "UI/UX-дизайнер", "url": "https://sdxxan-site.ru/", "sameAs": ["https://www.behance.net/sdxxan", "https://t.me/sdxxan"]}}</script>
+  <link rel="icon" type="image/png" href="amina.png">
+  <link rel="preload" href="IBMPlexSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="IBMPlexSans-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    // Убираем вспышку готового текста до старта анимации.
+    if ((!location.hash || location.hash === '#hero') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward'
+        && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const root = document.documentElement;
+      root.classList.add('intro-pending');
+      // Если отложенный скрипт не загрузился, покажем страницу без анимации.
+      document.addEventListener('DOMContentLoaded', () => root.classList.remove('intro-pending'), { once: true });
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script defer src="portfolio.js?v=7"></script>
+</head>
+<body>
+  <header class="topbar" inert>
+    <div class="topbar-inner">
+      <a class="brand" href="#hero" aria-label="Амина С. — к началу страницы">
+        <img src="amina.png" width="42" height="43" alt="">
+        <span>Амина С.</span>
+      </a>
+    </div>
+  </header>
+  <main id="hero">
+    <header class="intro">
+      <div class="identity">
+        <img src="amina.png" width="42" height="43" alt="">
+        <h1>Амина С.<br><span lang="en">UI/UX-designer</span></h1>
+      </div>
+      <p class="bio">Работаю с обратной связью и поведением пользователей,<br class="desktop-break"> превращаю наблюдения в понятные продуктовые решения.</p>
+      <nav class="contacts" aria-label="Контакты и резюме">
+        <button type="button" class="contact" data-link="telegram">Telegram</button>
+        <button type="button" class="contact" data-link="email">E-mail</button>
+        <button type="button" class="contact" data-link="behance">Behance</button>
+        <button type="button" class="contact cv" data-link="cv" aria-label="CV — резюме">CV<span aria-hidden="true" class="external-icon"></span></button>
+      </nav>
+      <span class="sr-only" role="status" id="status"></span>
+    </header>
+
+    <section id="projects" class="work" aria-label="Проекты">
+      <article class="project" id="crm" aria-labelledby="crm-title">
+        <div class="summary">
+          <div class="story">
+            <h2 id="crm-title" lang="en">BuildVision360: CRM System</h2>
+            <p>Документация, прогресс объекта и задачи команд собраны в единой системе.<br class="mobile-break"> Работа в рамках готовой дизайн-системы, дополненной новыми компонентами.</p>
+          </div>
+          <dl>
+            <div>
+              <dt>Моя роль</dt>
+              <dd class="roles" lang="en">UX&amp;UI<img src="dot.svg" width="4" height="4" alt="">Design System Extension</dd>
+            </div>
+            <div>
+              <dt>Индустрия</dt>
+              <dd lang="en">ConTech</dd>
+            </div>
+          </dl>
+          <a class="case" href="crm.html" aria-label="Смотреть кейс BuildVision360: CRM System">Смотреть кейс</a>
+        </div>
+        <div class="gallery">
+          <figure class="frame dashboard">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="dashboard.png" width="1224" height="1032">
+              <img class="illustration" src="crm.png" width="2457" height="1866" alt="План строительных работ в CRM BuildVision360. Диаграмма Ганта показывает сроки, прогресс задач и исполнителей." fetchpriority="high">
+            </picture>
+          </figure>
+          <figure class="frame menus">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="options.png" width="1224" height="1032">
+              <img class="illustration" src="desktop-options.png" width="2457" height="1866" alt="Компоненты дизайн-системы CRM. Выбор исполнителей и групп работ, статусы задач, сортировка и меню действий." decoding="async">
+            </picture>
+          </figure>
+        </div>
+      </article>
+      <article class="project" id="files" aria-labelledby="files-title">
+        <div class="summary">
+          <div class="story">
+            <h2 id="files-title" lang="en">BuildVision360: File Management Interface</h2>
+            <p>Переработала экран папок (сократила время поиска перегруженной папки: 28 → 14 с).<br class="mobile-break"> Повысила долю пользователей, уверенных в успешной загрузке файла (50% → 90%).</p>
+          </div>
+          <dl>
+            <div>
+              <dt>Моя роль</dt>
+              <dd lang="en">UX&amp;UI</dd>
+            </div>
+            <div>
+              <dt>Индустрия</dt>
+              <dd lang="en">ConTech</dd>
+            </div>
+          </dl>
+          <a class="case" href="files.html" target="_blank" rel="noopener" aria-label="Смотреть кейс BuildVision360: File Management Interface в новой вкладке">Смотреть кейс</a>
+        </div>
+        <div class="gallery">
+          <figure class="frame uploader">
+            <picture>
+              <source media="(max-width: 1023px)" srcset="files.png" width="1224" height="1032">
+              <img class="illustration" src="desktop-files.png" width="2457" height="1866" alt="Интерфейс управления файлами BuildVision360. Слева окно загрузки файлов, справа поиск и таблица документов." decoding="async">
+            </picture>
+          </figure>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="lightbox" aria-label="Просмотр изображения">
+    <div class="image-space"></div>
+    <button class="dismiss" type="button" aria-label="Закрыть изображение" autofocus></button>
+  </dialog>
+</body>
+</html>
